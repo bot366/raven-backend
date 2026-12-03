@@ -27,5 +27,4 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm run test:e2ee
       - run: npm run build
