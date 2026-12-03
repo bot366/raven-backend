@@ -27,7 +27,7 @@ RAVEN is a React + TypeScript file-sharing application backed by Fastify, Neon P
   - `B2_BUCKET_NAME`: private bucket name
   - `B2_KEY_ID`: restricted Backblaze application key ID
   - `B2_APPLICATION_KEY`: matching application key secret
-- For the existing production release, run the migration only when deploying its matching API/frontend versions. The additional E2EE schema on `raven-e2ee-design` is experimental: do not apply it to production Neon or deploy this branch until the security review and browser integration work are complete.
+- Run the migration only when deploying its matching API/frontend versions.
 
 ## Database update
 
