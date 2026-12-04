@@ -1,5 +1,4 @@
-import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { Upload } from "@aws-sdk/lib-storage";
+import { DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import type { Readable } from "node:stream";
 import { config } from "./config.js";
 
@@ -30,20 +29,13 @@ export function fromB2ObjectPath(value:string):string {
 }
 export async function uploadObject(key:string, body:Readable|Buffer, contentType:string, contentLength?:number):Promise<string> {
  if(!client||!config.b2.enabled) throw new Error("Backblaze B2 storage is not configured.");
- const upload=new Upload({
-  client,
-  params:{
-   Bucket:config.b2.bucket,
-   Key:key,
-   Body:body,
-   ContentType:contentType,
-   ...(contentLength!==undefined?{ContentLength:contentLength}:{})
-  },
-  queueSize:2,
-  partSize:5*1024*1024,
-  leavePartsOnError:false
- });
- await upload.done();
+ await client.send(new PutObjectCommand({
+  Bucket:config.b2.bucket,
+  Key:key,
+  Body:body,
+  ContentType:contentType,
+  ...(contentLength!==undefined?{ContentLength:contentLength}:{})
+ }));
  return toB2ObjectPath(key);
 }
 export async function getObjectStream(path:string):Promise<Readable> {
