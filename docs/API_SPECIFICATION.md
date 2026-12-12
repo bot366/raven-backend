@@ -1,6 +1,6 @@
 # Raven Works — API Specification
 
-**Version:** 1.2  
+**Version:** 1.3  
 **Base path:** /api/v1  
 **Status:** Consolidated Stage 0 draft
 
@@ -89,6 +89,9 @@ Reservations are atomic; actual usage is based on encrypted bytes; release follo
 Base path /api/v1/admin:
 - GET /dashboard
 - GET /users and GET /users/{userId}
+- POST /invites
+- GET /invites
+- POST /invites/{tokenId}/revoke
 - POST /users/{userId}/suspend
 - POST /users/{userId}/reactivate
 - GET /transfers and GET /transfers/{transferId}
