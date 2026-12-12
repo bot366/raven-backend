@@ -1,6 +1,6 @@
 # Raven Works — API Specification
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Base path:** /api/v1  
 **Status:** Consolidated Stage 0 draft
 
@@ -21,11 +21,13 @@
 - POST /auth/login
 - POST /auth/logout
 - POST /auth/logout-all
+- POST /auth/password/forgot
+- POST /auth/password/reset
 - GET /auth/me
 - GET/PATCH /users/me
 - GET /users/lookup
 
-Email verification and password reset use hashed single-use auth_tokens. Session cookies are Secure, HttpOnly and SameSite; apply CSRF protections appropriate to deployment.
+Registration is invite-only. Email verification and password reset use hashed, single-use, purpose-bound auth_tokens. Password reset restores account access only; it does not recover E2EE keys.
 
 ## 3. Key management
 - POST /keys/register
