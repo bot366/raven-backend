@@ -13,16 +13,19 @@ Accept one-time verification token. Hash and compare server-side; atomically con
 Accept email. Return generic success regardless of account existence/eligibility. Rate-limit and invalidate or safely supersede prior tokens.
 
 ## POST /auth/login
-Accept email and password. Use Argon2id password verification, generic failure responses and rate limiting. On success rotate session identifier and issue opaque session cookie with Secure, HttpOnly and appropriate SameSite attributes.
+Accept email and password. Use Argon2id password verification, generic failure responses and rate limiting. Require verified email and active account. On success rotate session identifier and issue opaque session cookie with Secure, HttpOnly and appropriate SameSite attributes.
 
-## POST /auth/logout and /auth/logout-all
-Revoke current session or all user sessions server-side and clear cookie. Must be idempotent.
+## POST /auth/logout and POST /auth/logout-all
+Revoke current session or all user sessions server-side and clear cookie. Both operations are idempotent.
+
+## POST /auth/password/forgot
+Accept email and always return a generic response. If an eligible account exists, issue a short-lived, single-use password-reset token and deliver it asynchronously. Rate-limit by IP and account.
+
+## POST /auth/password/reset
+Accept reset token and new password. Verify purpose, expiry and single-use status; consume atomically; update Argon2id password hash; revoke existing sessions according to policy. This resets account authentication only and does not recover, replace or decrypt E2EE keys.
 
 ## GET /auth/me
 Return safe account/session information only; never return password hashes, token hashes, private keys or secrets.
-
-## Password reset
-Use auth_tokens purpose=password_reset, single-use and short-lived. Reset account authentication only; it must not recover or alter E2EE keys. Revoke sessions according to policy.
 
 ## Session and CSRF rules
 Store only a hash of the opaque session token. Rotate after authentication and privilege changes. Apply Origin/CSRF protections to cookie-authenticated state changes. Never put session tokens in localStorage. Provide configurable idle and absolute expiry, current-device logout and all-device logout.
